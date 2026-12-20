@@ -96,7 +96,7 @@ hook OnGameModeInit()
 				required_level INT NOT NULL DEFAULT 0,\
 				treasury DECIMAL(14,2) NOT NULL DEFAULT 0.00,\
 				region VARCHAR(32) NOT NULL DEFAULT '',\
-				color INT UNSIGNED NOT NULL DEFAULT 0,\
+				color BIGINT NOT NULL DEFAULT 0,\
 				min_x FLOAT NOT NULL DEFAULT 0, min_y FLOAT NOT NULL DEFAULT 0,\
 				max_x FLOAT NOT NULL DEFAULT 0, max_y FLOAT NOT NULL DEFAULT 0,\
 				area_enabled TINYINT(1) NOT NULL DEFAULT 0,\
@@ -111,6 +111,9 @@ hook OnGameModeInit()
 				updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\
 				PRIMARY KEY (id), UNIQUE KEY uk_organizations_name (name)\
 			) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;", false);
+
+		mysql_query(ConnectSql,
+			"ALTER TABLE organizations MODIFY COLUMN color BIGINT NOT NULL DEFAULT 0", false);
 
 		mysql_query(ConnectSql,
 			"CREATE TABLE IF NOT EXISTS organization_ranks (\

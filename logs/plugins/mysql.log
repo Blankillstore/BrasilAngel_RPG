@@ -681,3 +681,4 @@
 [19/12/2026 13:01:27] [ERROR] cache_get_value_name_int: field 'joined_hour' not found
 [19/12/2026 13:01:27] [ERROR] cache_get_value_name_int: field 'joined_minute' not found
 [19/12/2026 13:01:27] [ERROR] cache_get_value_name_int: field 'joined_second' not found
+[19/12/2026 23:41:18] [ERROR] error #1264 while executing query "INSERT INTO organizations (id, name, required_level, treasury, region, color, min_x, min_y, max_x, max_y, area_enabled, hq_interior, hq_virtual_world, entry_interior, entry_virtual_world, entry_x, entry_y, entry_z, entry_angle, exit_x, exit_y, exit_z, exit_angle, hq_enabled, coffers_enabled) VALUES (2, 'BALLAS', 1, 100.00, 'Market', -520035841, 1055.574829, -1442.791870, 1404.170044, -1151.459717, 1, 8, 1002, 0, 0, 1179.807007, -1254.734985, 18.890762, 85.172081, 2365.250000, -1135.579956, 1050.880005, 359.036713, 1, 0)": Out of range value for column 'color' at row 1

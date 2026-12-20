@@ -323,7 +323,7 @@ stock OrgShowMembers(playerid, org)
 
     new string[4096];
     format(string, sizeof(string),
-        "{F97804}ID\t{F97804}NOME_MEMBRO\t{F97804}TEMPO\n");
+        "ID\tNOME_MEMBRO\tTEMPO\n");
     new start = OrgMemberListPage[playerid] * MAX_COFFER_PAGE_SIZE;
     new finish = start + MAX_COFFER_PAGE_SIZE;
     if(finish > OrgMemberCount[org])
@@ -334,7 +334,7 @@ stock OrgShowMembers(playerid, org)
         new slot = OrgVaultMemberSlotByOrdinal(org, ordinal);
         if(slot == -1)
             continue;
-        new duration[32], colorhex[7];
+        new duration[32];
         OrgVaultFormatMembershipTime(OrgMemberJoinedAt[org][slot],
             OrgMemberJoinedYear[org][slot],
             OrgMemberJoinedMonth[org][slot],
@@ -343,10 +343,8 @@ stock OrgShowMembers(playerid, org)
             OrgMemberJoinedMinute[org][slot],
             OrgMemberJoinedSecond[org][slot],
             duration, sizeof(duration));
-        format(colorhex, sizeof(colorhex), "%06X",
-            (OrgData[org][orgcolor] >>> 8) & 0xFFFFFF);
-        format(string, sizeof(string), "%s{%s}%02d\t{FFFFFF}%s\t%s\n",
-            string, colorhex, OrgMemberAccount[org][slot],
+        format(string, sizeof(string), "%s%d\t%s\t%s\n",
+            string, OrgMemberAccount[org][slot],
             OrgMemberName[org][slot], duration);
     }
 
@@ -357,7 +355,7 @@ stock OrgShowMembers(playerid, org)
         OrgMemberListPage[playerid] + 1 < totalPages ? "Proxima" : "Voltar");
     OrgSelected[playerid] = org;
     ShowPlayerDialog(playerid, DIALOG_ORG_MEMBERS,
-        DIALOG_STYLE_TABLIST_HEADERS,
-        "{F97804}MEMBROS DA ORGANIZACAO", string, leftButton, rightButton);
+        DIALOG_STYLE_TABLIST_HEADERS, "MEMBROS DA ORGANIZACAO",
+        string, leftButton, rightButton);
     return 1;
 }

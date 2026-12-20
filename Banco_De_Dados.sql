@@ -1,4 +1,7 @@
 
+CREATE DATABASE IF NOT EXISTS gm;
+USE gm;
+
 DROP TABLE IF EXISTS player_vehicles_slots;
 DROP TABLE IF EXISTS banido;
 DROP TABLE IF EXISTS org_vault_items;
@@ -12,9 +15,6 @@ DROP TABLE IF EXISTS organizations;
 DROP TABLE IF EXISTS player_agricultor_plants;
 DROP TABLE IF EXISTS player_agricultor;
 DROP TABLE IF EXISTS players;
-
-CREATE DATABASE gm;
-USE gm;
 
 -- Tabela Principal
 CREATE TABLE `players` (
@@ -138,7 +138,7 @@ CREATE TABLE `organizations` (
     `required_level` INT NOT NULL DEFAULT 0,
     `treasury` DECIMAL(14,2) NOT NULL DEFAULT 0.00,
     `region` VARCHAR(32) NOT NULL DEFAULT '',
-    `color` INT UNSIGNED NOT NULL DEFAULT 0,
+    `color` BIGINT NOT NULL DEFAULT 0,
     `min_x` FLOAT NOT NULL DEFAULT 0,
     `min_y` FLOAT NOT NULL DEFAULT 0,
     `max_x` FLOAT NOT NULL DEFAULT 0,
@@ -243,3 +243,70 @@ CREATE TABLE `org_vault_items` (
     CONSTRAINT `fk_org_vault_coffer` FOREIGN KEY (`org_id`, `coffer_id`) REFERENCES `organization_coffers` (`org_id`, `coffer_id`) ON DELETE CASCADE,
     CONSTRAINT `chk_org_vault_quantity` CHECK (`quantity` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Inserir Players Padrães
+INSERT INTO `players` (`id`, `name`, `senha`, `email`, `UltimoLogin`, `IP`, `Dinheiro`, `conta_verficada`, `nivel_administrador`, `skin`, `banimento`, `nivel`, `xp`, `xpmax`, `emprego`, `posX`, `posY`, `posZ`, `posA`, `interior`, `virtual_world`) VALUES
+	(1, 'KickButtowski', '$2b$12$kzN1HcM3xhklgxnxUPCiFuaWjDfdZGXe6auC1EppJOF.lUiQ0GRqC', 'kickbuttowski@example.com', '2026-12-19 23:42:00', '127.0.0.1', 1000, 1, 5, 97, 0, 0, 0, 0, -1, 1212.24, -1240.17, 15.75, 267.8, 0, 0),
+	(2, 'Erick', '$2b$12$nBANv0vd6IefuSymOGirkOStGCMpBUkC9a6ojAFHy1MZj4spS0p8i', 'erick@example.com', '2026-12-19 19:59:06', '127.0.0.1', 500, 1, 0, 97, 0, 0, 0, 0, -1, 2477.19, -1665.69, 13.33, 333.59, 0, 0);
+
+
+-- Organizacao inicial restaurada do backup.
+INSERT INTO `organizations` (`id`, `name`, `required_level`, `treasury`, `region`, `color`, `min_x`, `min_y`, `max_x`, `max_y`, `area_enabled`, `hq_interior`, `hq_virtual_world`, `entry_interior`, `entry_virtual_world`, `entry_x`, `entry_y`, `entry_z`, `entry_angle`, `exit_x`, `exit_y`, `exit_z`, `exit_angle`, `hq_enabled`, `coffers_enabled`, `created_at`, `updated_at`) VALUES
+    (1, 'GROOVE_STREET', 1, 100.00, 'Ganton', 8405247, 2205.03, -1911.2, 2633.35, -1479.96, 1, 3, 1001, 0, 0, 2495.42, -1691.14, 14.7656, 180.883, 2496, -1692.08, 1014.74, 177.816, 1, 1, '2026-12-19 17:45:48', '2026-12-19 21:06:55'),
+    (2, 'BALLAS', 1, 100.00, 'Market', -520035841, 1064.39, -1443.9, 1417.05, -1147.92, 1, 8, 1002, 0, 0, 1179.81, -1254.72, 18.8908, 99.515, 2365.25, -1135.58, 1050.88, 359.037, 1, 1, '2026-12-20 00:04:12', '2026-12-20 00:10:16');
+
+INSERT INTO `organization_ranks` (`org_id`, `rank_id`, `name`, `skin`) VALUES
+    (1, 0, 'Lider', 269),
+    (2, 0, 'Lider', 104);
+
+INSERT INTO `organization_pickups` (`org_id`, `slot`, `type`, `model`, `world`, `interior`, `x`, `y`, `z`, `angle`) VALUES
+    (1, 0, 3, 1272, 0, 0, 2495.42, -1691.14, 14.7656, 180.883),
+    (1, 1, 5, 62, 0, 0, 2493.38, -1667.52, 13.3438, 87.1953),
+    (1, 2, 2, 0, 0, 0, 2473.61, -1697, 13.5166, 1.65446),
+    (1, 3, 4, 1239, 1001, 3, 2495.74, -1708.73, 1014.74, 176.16),
+    (1, 4, 1, 0, 1001, 3, 2492.53, -1702.33, 1018.34, 147.019),
+    (2, 0, 3, 1272, 0, 0, 1179.81, -1254.72, 18.8908, 99.515),
+    (2, 1, 1, 0, 1002, 8, 2373.25, -1126.01, 1050.88, 263.198),
+    (2, 2, 4, 1239, 1002, 8, 2361.33, -1133.5, 1050.88, 148.349),
+    (2, 3, 5, 59, 0, 0, 1183.82, -1256.14, 15.1797, 177.826),
+    (2, 4, 2, 0, 0, 0, 1183.82, -1256.14, 15.1797, 177.826);
+
+INSERT INTO `organization_pickup_items` (`org_id`, `pickup_slot`, `item_slot`, `item_id`) VALUES
+    (1, 2, 0, 411),
+    (1, 2, 1, 412),
+    (1, 2, 2, 560),
+    (1, 2, 3, 506),
+    (1, 2, 4, 522),
+    (1, 2, 5, 521),
+    (1, 2, 6, 468),
+    (1, 4, 0, 4),
+    (1, 4, 1, 25),
+    (1, 4, 2, 30),
+    (1, 4, 3, 34),
+    (1, 4, 4, 32),
+    (1, 4, 5, 41),
+    (1, 4, 6, 1000),
+    (1, 4, 7, 35),
+    (2, 1, 0, 4),
+    (2, 1, 1, 24),
+    (2, 1, 2, 30),
+    (2, 1, 3, 34),
+    (2, 1, 4, 1000),
+    (2, 1, 5, 32),
+    (2, 1, 6, 35),
+    (2, 4, 0, 411),
+    (2, 4, 1, 506);
+
+INSERT INTO `organization_coffers` (`org_id`, `coffer_id`, `name`, `type`) VALUES
+    (1, 1, 'membros', 2),
+    (2, 1, 'Lideranca', 1),
+    (2, 2, 'BabaOvos', 3),
+    (2, 3, 'MinhaQuenga', 4);
+
+INSERT INTO `organization_members` (`org_id`, `player_id`, `rank_id`, `joined_at`) VALUES
+    (2, 1, 0, '2026-12-20 00:09:29');
+
+INSERT INTO `organization_coffer_permissions` (`org_id`, `coffer_id`, `player_id`, `can_access`) VALUES
+    (2, 1, 1, 1),
+    (2, 2, 1, 1),
+    (2, 3, 1, 1);

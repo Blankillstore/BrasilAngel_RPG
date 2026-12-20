@@ -551,8 +551,17 @@ function OnOrgMembersLoaded(org, dbid)
             new slot = 0;
             for(new row = 0; row < rows; row++)
             {
-                cache_get_value_int(row, "player_id", OrgMemberAccount[org][slot]);
-                cache_get_value_int(row, "rank_id", OrgMemberRank[org][slot]);
+                new accountid, rank;
+                cache_get_value_int(row, "player_id", accountid);
+                cache_get_value_int(row, "rank_id", rank);
+                if(accountid <= 0 || rank < 0 || rank >= MAX_ORG_RANKS ||
+                   OrgVaultFindMemberSlot(org, accountid) != -1)
+                {
+                    OrgDatabaseLogLoadFailure("invalid/duplicate member");
+                    break;
+                }
+                OrgMemberAccount[org][slot] = accountid;
+                OrgMemberRank[org][slot] = rank;
                 cache_get_value_int(row, "joined_at", OrgMemberJoinedAt[org][slot]);
                 cache_get_value(row, "name", OrgMemberName[org][slot], MAX_PLAYER_NAME + 1);
                 cache_get_value_int(row, "joined_year", OrgMemberJoinedYear[org][slot]);
@@ -561,13 +570,6 @@ function OnOrgMembersLoaded(org, dbid)
                 cache_get_value_int(row, "joined_hour", OrgMemberJoinedHour[org][slot]);
                 cache_get_value_int(row, "joined_minute", OrgMemberJoinedMinute[org][slot]);
                 cache_get_value_int(row, "joined_second", OrgMemberJoinedSecond[org][slot]);
-                if(OrgMemberRank[org][slot] < 0 ||
-                   OrgMemberRank[org][slot] >= MAX_ORG_RANKS ||
-                   OrgVaultFindMemberSlot(org, OrgMemberAccount[org][slot]) != -1)
-                {
-                    OrgDatabaseLogLoadFailure("invalid/duplicate member");
-                    break;
-                }
                 slot++;
             }
             OrgMemberCount[org] = slot;
