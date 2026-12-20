@@ -7,6 +7,8 @@
 ## Atalhos
 
 - [Sobre o projeto](#sobre-o-projeto)
+- [Estrutura CEF](#estrutura-cef)
+- [Estrutura do projeto](#estrutura-do-projeto)
 - [Banco de dados](#banco-de-dados)
 - [Configuração MySQL](#configuracao-mysql)
 - [Créditos](#creditos)
@@ -15,6 +17,112 @@
 ## Sobre o projeto
 
 Esta gamemode foi desenvolvida do zero para Open.MP/SA-MP e pode ser usada como base para a criação de servidores. O MySQL é utilizado como sistema principal de persistência. O modelo de disponibilização informado pelo criador é de venda única.
+
+<a id="estrutura-cef"></a>
+## Estrutura CEF
+
+O projeto utiliza o [omp-cef](https://github.com/aurora-mp/omp-cef), um plugin cliente/servidor que incorpora o Chromium Embedded Framework (CEF) ao Open.MP e ao SA-MP. Ele permite renderizar interfaces HTML/CSS/JavaScript no cliente por meio de browsers em overlay 2D, no mundo ou substituindo texturas de objetos. Os browsers podem trocar eventos com Pawn e C#.
+
+Na documentação oficial do omp-cef:
+
+- **Repositório:** <https://github.com/aurora-mp/omp-cef>
+- **Wiki completa:** <https://github.com/aurora-mp/omp-cef/wiki>
+- **Amostras:** HUD Overlay2D, World2D, WorldObject3D, eventos JavaScript <-> Pawn e ciclo de vida do browser.
+
+No repositório oficial, o código-fonte fica organizado em:
+
+```text
+src/
+  client/          # Plugin do cliente: CEF off-screen, DX9 e hooks do SA-MP
+  server/
+    common/        # Rede, sessões, recursos, protocolo e utilitários comuns
+    omp/           # Componente Open.MP, natives e lifecycle
+    samp/          # Plugin SA-MP, natives e lifecycle
+  shared/          # Protocolo compartilhado, tipos e serialização
+deps/              # Dependências usadas na compilação
+vcpkg.json         # Dependências do projeto
+CMakeLists.txt     # Compilação CMake
+CMakePresets.json  # Presets de configuração CMake
+```
+
+As definições Pawn usadas pela gamemode são fornecidas pelo cabeçalho externo `cef`, importado em `gamemodes/gm.pwn` por `#include <cef>`. Os cabeçalhos próprios de configuração ficam em `include/`; o omp-cef não fica implementado dentro das pastas de Pawn desta gamemode.
+
+### Componentes CEF desta gamemode
+
+- `components/Cef.dll` e `components/Cef.so`: componente servidor CEF do Open.MP para Windows e Linux.
+- `Cef-head.dll`: biblioteca principal do componente CEF distribuída para o lado Windows.
+- `scriptfiles/cef/HungerThirst.pak`: pacote empacotado da interface HTML/CSS/JavaScript do HUD.
+- `scriptfiles/cef/HungerThirst.pak.manifest`: manifesto do pacote, com arquivos, tamanho, hash e metadados.
+- `include/CefConfig.inc`: IDs, URL do recurso, intervalos e estado por jogador.
+- `modules/CefHudSystem.pwn`: implementação Pawn do HUD CEF, callbacks, timers, eventos e integração com a API de CEF.
+- `gamemodes/gm.pwn`: importa a configuração e o módulo CEF, inicializa o recurso e encaminha os callbacks de conexão, spawn e morte.
+
+O recurso é registrado no `OnGameModeInit()` com `CEF_AddResource("HungerThirst")` e servido pelo CEF em `http://cef/HungerThirst/index.html`. No pacote atual existem `index.html`, `style.css`, `hud.js`, uma fonte e os SVGs das armas. O arquivo `.pak` não deve ser editado diretamente; alterações devem ser feitas nos arquivos-fonte da interface e o pacote deve ser gerado novamente.
+
+### Sistemas que usam CEF
+
+Atualmente a integração CEF está implementada principalmente no sistema de HUD:
+
+- **HUD sobre a tela:** substitui vida, colete, fome, sede, oxigênio, procurado, dinheiro, arma, munição e direção.
+- **Componentes nativos do GTA:** os elementos substituídos são ocultados com `CEF_ToggleHudComponent`; radar e mira permanecem ativos.
+- **Spawn, morte e desconexão:** o browser é criado apenas após `OnCefReady`, ocultado na morte e destruído na desconexão.
+- **Fome e sede:** são atualizadas a cada 60 segundos pelo módulo CEF e enviadas ao browser.
+- **Vida e colete:** são enviados ao browser a cada 250 ms; oxigênio, velocidade e outros dados são gerenciados pelo fluxo atual do módulo.
+- **Eventos JavaScript <-> Pawn:** o servidor envia o evento `hud:atualizarStatus` com `CEF_EmitEvent`.
+- **Skin de organização:** o spawn CEF reaplica a skin de patente ou a skin padrão do personagem.
+
+Sistemas como login, empregos, organizações, concessionária e persistência MySQL não possuem implementação CEF própria neste momento. Eles podem ser integrados adicionando recursos CEF, browsers e callbacks em novos módulos Pawn.
+
+### Configuração do CEF no projeto
+
+As principais constantes estão em `include/CefConfig.inc`:
+
+| Configuração | Valor atual | Função |
+|---|---:|---|
+| `CEF_HUD_BROWSER_ID` | `14000` | Identificador único do browser do HUD |
+| `CEF_HUD_RESOURCE` | `HungerThirst` | Nome do recurso empacotado registrado no servidor |
+| `CEF_HUD_RESOURCE_URL` | `http://cef/HungerThirst/index.html` | Página carregada pelo browser |
+| `CEF_HUD_REFRESH_INTERVAL` | `250 ms` | Atualização rápida de status no HUD |
+| `CEF_HUD_METABOLISM_INTERVAL` | `60.000 ms` | Redução periódica de fome e sede |
+| `CEF_HUD_CHAT_KEY` | `0x54` (`T`) | Tecla reservada pelo projeto para integração futura do chat |
+
+O estado individual de cada jogador é armazenado em `InformacoesHudJogador[MAX_PLAYERS][E_HUD_DATA]`. Os dados são inicializados na conexão/spawn e os timers são interrompidos na morte ou desconexão. No `config.json`, o gamemode principal é definido em `pawn.main_scripts` como `gm 1`; o componente CEF deve estar presente em `components/` junto ao servidor Open.MP.
+
+<a id="estrutura-do-projeto"></a>
+## Estrutura do projeto
+
+```text
+gamemodes/
+  gm.pwn             # Entrypoint, include dos módulos e callbacks principais
+include/
+  *.inc              # Cabeçalhos Pawn compartilhados, configurações e enums
+modules/
+  *.pwn              # Implementações dos sistemas separados em módulos
+maps/
+  *.pwn              # Construção e posição de objetos dos mapas
+scriptfiles/
+  cef/               # Pacotes .pak e manifests das interfaces CEF
+components/
+  Cef.dll/Cef.so     # Componente CEF do servidor
+  *.dll/*.so         # Demais componentes Open.MP
+plugins/
+  *.dll/*.so         # Plugins legados, como MySQL, streamer e crashdetect
+qawno/
+  *.dll              # Recursos do editor/compilador Qawno no Windows
+models/
+  # Recursos de modelos utilizados pelo servidor
+config.json          # Configuração principal do servidor Open.MP
+Banco_De_Dados.sql   # Estrutura completa das tabelas MySQL
+```
+
+Separação prática do código Pawn:
+
+- **Cabeçalhos/configuração:** arquivos `.inc` em `include/` (`CefConfig.inc`, `Data.inc`, `Defines.inc`, `MysqlConnect.inc`, entre outros).
+- **Implementações:** módulos `.pwn` em `modules/`.
+- **Entrypoint:** `gamemodes/gm.pwn` centraliza os includes, inicialização e callbacks públicos.
+- **Mapas:** arquivos `.pwn` em `maps/`.
+- **Scripts auxiliares:** filtroscripts em `filterscripts/`.
+- **Interfaces externas:** recursos CEF empacotados em `scriptfiles/cef/`.
 
 <a id="banco-de-dados"></a>
 ## Banco de dados
