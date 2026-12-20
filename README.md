@@ -1,10 +1,23 @@
 # Gamemode Brasil Angel RPG
 
+<a id="apresentacao"></a>
+## Apresentação
+
+Olá! Meu nome é Erick Rossine, sou desenvolvedor Pawn desde os meus 12 anos e, em 19/12/2026, tenho 21 anos.
+
+Este gamemode foi originalmente criado para venda. Depois, pensei em utilizá-lo em um projeto antigo chamado **Brasil Angel RPG**, pois o meu sonho era ter um servidor RPG de SA-MP ativo, com muitas pessoas jogando e construindo uma comunidade.
+
+A partir desse sonho, criei várias gamemodes. Porém, em todas as tentativas, não consegui fazer um servidor crescer de maneira sustentável. Esses fracassos tiveram muita relação com cansaço, falta de dinheiro e falta de disciplina.
+
+Foram nove anos desenvolvendo para SA-MP, período em que o projeto chegou ao cenário atual do open.mp. Hoje, decidi disponibilizar esta gamemode para que outras pessoas possam usá-la como base e criar seus próprios servidores.
+
+Eu realizei testes e, aparentemente, a gamemode está funcionando corretamente. Espero que ela ajude você a realizar seus sonhos. Este é o meu legado.
+
 Base de gamemode para **open.mp**, desenvolvida em **Pawn** para servir como ponto de partida na criação de servidores SA-MP/open.mp.
 
 > O projeto inclui sistemas de login, veículos, organizações, empregos, HUD CEF e persistência em MySQL.
 
-## Sumário
+## Atalhos
 
 - [Apresentação](#apresentacao)
 - [Preview do projeto](#preview-do-projeto)
@@ -30,19 +43,6 @@ Base de gamemode para **open.mp**, desenvolvida em **Pawn** para servir como pon
 - [Configuração do CEF](#configuracao-do-cef)
 - [Observações importantes](#observacoes-importantes)
 - [Autor](#autor)
-
-<a id="apresentacao"></a>
-## Apresentação
-
-Olá! Meu nome é Erick Rossine, sou desenvolvedor Pawn desde os meus 12 anos e, em 19/12/2026, tenho 21 anos.
-
-Este gamemode foi originalmente criado para venda. Depois, pensei em utilizá-lo em um projeto antigo chamado **Brasil Angel RPG**, pois o meu sonho era ter um servidor RPG de SA-MP ativo, com muitas pessoas jogando e construindo uma comunidade.
-
-A partir desse sonho, criei várias gamemodes. Porém, em todas as tentativas, não consegui fazer um servidor crescer de maneira sustentável. Esses fracassos tiveram muita relação com cansaço, falta de dinheiro e falta de disciplina.
-
-Foram nove anos desenvolvendo para SA-MP, período em que o projeto chegou ao cenário atual do open.mp. Hoje, decidi disponibilizar esta gamemode para que outras pessoas possam usá-la como base e criar seus próprios servidores.
-
-Eu realizei testes e, aparentemente, a gamemode está funcionando corretamente. Espero que ela ajude você a realizar seus sonhos. Este é o meu legado.
 
 <a id="preview-do-projeto"></a>
 ## Preview do projeto
