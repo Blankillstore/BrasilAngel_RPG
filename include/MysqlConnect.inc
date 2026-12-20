@@ -215,8 +215,8 @@ stock LoadDBsettings(const filename[])
 		DOF2::CreateFile(filename);
 		DOF2::SetString(filename, "address", "127.0.0.1");
 		DOF2::SetString(filename, "user", "root");
-		DOF2::SetString(filename, "database", "gm");
-		DOF2::SetString(filename, "password", "rossine88");
+		DOF2::SetString(filename, "database", "nomedatabase");
+		DOF2::SetString(filename, "password", "senhamysql");
 		DOF2::SaveFile();
 
 		format(host, sizeof(host), "127.0.0.1");
