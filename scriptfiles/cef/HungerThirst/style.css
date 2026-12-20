@@ -1,0 +1,365 @@
+* {
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Chakra Petch";
+    src: url("ChakraPetch-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: transparent;
+    color: #fff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    user-select: none;
+}
+
+/* Escala responsiva do HUD: 800x600 até monitores 4K */
+:root {
+    --hud-scale: 1;
+}
+
+.top-right-hud,
+.status-hud,
+.weapon-hud {
+    zoom: var(--hud-scale);
+}
+
+.top-right-hud {
+    transform-origin: top right;
+}
+
+/* Estrelas de procurado e dinheiro no canto superior direito */
+.top-right-hud {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.wanted-stars {
+    display: flex;
+    gap: 8px;
+    height: 30px;
+}
+
+.star {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    background: rgba(170, 175, 180, 0.34);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    filter:
+        drop-shadow(1px 0 0 #080808)
+        drop-shadow(-1px 0 0 #080808)
+        drop-shadow(0 1px 0 #080808)
+        drop-shadow(0 -1px 0 #080808);
+}
+
+.star.is-active {
+    background: #ffffff;
+    filter:
+        drop-shadow(1px 0 0 #080808)
+        drop-shadow(-1px 0 0 #080808)
+        drop-shadow(0 1px 0 #080808)
+        drop-shadow(0 -1px 0 #080808)
+        drop-shadow(0 2px 4px rgba(255, 255, 255, 0.14));
+}
+
+.cash-panel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 185px;
+    justify-content: flex-end;
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    -webkit-text-stroke: 1px #090909;
+    text-shadow:
+        1px 0 0 #090909,
+        -1px 0 0 #090909,
+        0 1px 0 #090909,
+        0 -1px 0 #090909,
+        0 3px 5px rgba(0, 0, 0, 0.72);
+}
+
+.cash-sign {
+    color: #ffffff;
+    -webkit-text-stroke: 1px #090909;
+}
+
+/* Hexágonos compactos de fome, sede, vida, colete e oxigênio */
+.status-hud {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+}
+
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status__icon {
+    --accent: #fff;
+    position: relative;
+    display: grid;
+    width: 72px;
+    height: 72px;
+    place-items: center;
+    color: var(--accent);
+}
+
+.status__icon::before,
+.status__icon::after {
+    content: "";
+    position: absolute;
+    clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
+}
+
+.status__icon::before {
+    inset: 0;
+    background: var(--accent);
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.34));
+}
+
+.status__icon::after {
+    inset: 2.5px;
+    background: rgba(8, 11, 16, 0.96);
+}
+
+.status__icon svg,
+.status__food-icon {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.status__food-icon {
+    object-fit: contain;
+}
+
+.status__icon--hunger {
+    --accent: #ff9e42;
+}
+
+.status__icon--thirst {
+    --accent: #5dcfff;
+}
+
+.status__icon--health {
+    --accent: #63e58b;
+}
+
+.status__icon--armor {
+    --accent: #d4d8e0;
+}
+
+.status__icon--oxygen {
+    --accent: #69a7ff;
+}
+
+.status__mini-track {
+    position: absolute;
+    z-index: 3;
+    bottom: 4px;
+    left: 50%;
+    width: 46px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateX(-50%);
+}
+
+.status__value {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 15px;
+    color: var(--accent);
+    font-family: "Chakra Petch", "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    -webkit-text-stroke: 1.1px #080808;
+    text-shadow:
+        1px 0 0 #080808,
+        -1px 0 0 #080808,
+        0 1px 0 #080808,
+        0 -1px 0 #080808;
+    transform: translateX(-50%);
+}
+
+.status__mini-fill {
+    display: block;
+    width: var(--value);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    box-shadow: 0 0 5px var(--accent);
+    transition: width 220ms ease;
+}
+
+/* Arma atual no centro da parte inferior */
+.weapon-hud {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 82px;
+    height: 42px;
+    justify-content: center;
+    transform: translateX(-50%);
+}
+
+.weapon-icon {
+    width: 54px;
+    height: 28px;
+    color: rgba(255, 255, 255, 0.9);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+}
+
+.weapon-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.weapon-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+}
+
+.ammo-value {
+    min-width: 26px;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.78);
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* Radar quadrado com grade e marcador central */
+.radar-hud {
+    display: none;
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    width: 220px;
+    height: 150px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    background: rgba(10, 14, 18, 0.72);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(3px);
+}
+
+.radar-map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(50, 94, 82, 0.36), rgba(18, 32, 31, 0.72));
+    background-size: 18px 18px, 18px 18px, 100% 100%;
+}
+
+.radar-road {
+    position: absolute;
+    display: block;
+    background: rgba(197, 205, 190, 0.24);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+.radar-road--h1 {
+    left: -12%;
+    top: 38%;
+    width: 124%;
+    height: 5px;
+    transform: rotate(-8deg);
+}
+
+.radar-road--h2 {
+    left: -15%;
+    top: 68%;
+    width: 125%;
+    height: 4px;
+    transform: rotate(12deg);
+}
+
+.radar-road--v1 {
+    left: 31%;
+    top: -10%;
+    width: 5px;
+    height: 124%;
+    transform: rotate(7deg);
+}
+
+.radar-road--v2 {
+    left: 72%;
+    top: -10%;
+    width: 4px;
+    height: 124%;
+    transform: rotate(-11deg);
+}
+
+.radar-north {
+    position: absolute;
+    z-index: 3;
+    top: 5px;
+    left: 50%;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 9px;
+    font-weight: 800;
+    transform: translateX(-50%);
+}
+
+.radar-player {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 16px solid #fff;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.72));
+    transform: translate(-50%, -50%);
+    transition: transform 100ms linear;
+}
+

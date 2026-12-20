@@ -1,0 +1,240 @@
+{
+    "files": {
+        "ChakraPetch-Bold.ttf": {
+            "encrypted": false,
+            "modified": 13442125597,
+            "size": 70140
+        },
+        "boiled-noodles.svg": {
+            "encrypted": true,
+            "modified": 13442117724,
+            "size": 18617
+        },
+        "hud.js": {
+            "encrypted": true,
+            "modified": 13442194000,
+            "size": 5101
+        },
+        "index.html": {
+            "encrypted": true,
+            "modified": 13442171537,
+            "size": 4372
+        },
+        "style.css": {
+            "encrypted": true,
+            "modified": 13442171785,
+            "size": 7577
+        },
+        "weapons/0.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1424
+        },
+        "weapons/1.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1687
+        },
+        "weapons/10.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 256
+        },
+        "weapons/11.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1394
+        },
+        "weapons/12.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1017
+        },
+        "weapons/13.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 253
+        },
+        "weapons/14.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1576
+        },
+        "weapons/16.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 2878
+        },
+        "weapons/17.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 3431
+        },
+        "weapons/18.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 2326
+        },
+        "weapons/22.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1678
+        },
+        "weapons/23.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 2506
+        },
+        "weapons/24.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 2523
+        },
+        "weapons/25.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 872
+        },
+        "weapons/26.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1315
+        },
+        "weapons/27.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 917
+        },
+        "weapons/28.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1056
+        },
+        "weapons/29.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1200
+        },
+        "weapons/3.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1399
+        },
+        "weapons/30.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1575
+        },
+        "weapons/31.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1243
+        },
+        "weapons/32.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1583
+        },
+        "weapons/33.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1086
+        },
+        "weapons/34.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1590
+        },
+        "weapons/35.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1460
+        },
+        "weapons/36.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 3523
+        },
+        "weapons/37.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1827
+        },
+        "weapons/38.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 991
+        },
+        "weapons/39.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 2354
+        },
+        "weapons/4.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 3337
+        },
+        "weapons/40.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 7298
+        },
+        "weapons/41.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 2414
+        },
+        "weapons/42.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1920
+        },
+        "weapons/43.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1443
+        },
+        "weapons/44.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 6108
+        },
+        "weapons/45.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 254
+        },
+        "weapons/46.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1871
+        },
+        "weapons/5.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 596
+        },
+        "weapons/6.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1172
+        },
+        "weapons/8.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 1176
+        },
+        "weapons/9.svg": {
+            "encrypted": true,
+            "modified": 13442184836,
+            "size": 4103
+        }
+    },
+    "pak": {
+        "hash": "9166f96a539089cbee3a7d35b7839e74973eb269dfcdcc2f9571a783e1e0d87d",
+        "path": "HungerThirst.pak",
+        "size": 191336
+    },
+    "version": 2
+}

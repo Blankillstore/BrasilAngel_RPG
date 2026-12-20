@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUD Moderno</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Painel direito: estrelas de procurado e dinheiro. -->
+    <aside class="top-right-hud" aria-label="Status policial e dinheiro">
+        <div class="wanted-stars" aria-label="Estrelas de procurado">
+            <span class="star is-active"></span>
+            <span class="star"></span>
+            <span class="star"></span>
+            <span class="star"></span>
+            <span class="star"></span>
+            <span class="star"></span>
+        </div>
+        <div class="cash-panel">
+            <span class="cash-sign">$</span>
+            <span id="moneyValue">000000</span>
+        </div>
+    </aside>
+
+    <!-- Indicadores compactos no canto inferior direito. -->
+    <main class="status-hud" aria-label="Status do personagem">
+        <div class="status-icons">
+            <div class="status__icon status__icon--hunger" data-status="hunger" style="--value:100%">
+                <img class="status__food-icon" src="boiled-noodles.svg" alt="">
+                <span class="status__value" data-value="hunger">100%</span>
+                <span class="status__mini-track"><span class="status__mini-fill"></span></span>
+            </div>
+            <div class="status__icon status__icon--thirst" data-status="thirst" style="--value:100%">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.75S5.75 10.15 5.75 15.1a6.25 6.25 0 0 0 12.5 0C18.25 10.15 12 2.75 12 2.75Z"/>
+                    <path d="M8.75 15.25c.15 1.85 1.35 3.05 3.25 3.35"/>
+                </svg>
+                <span class="status__value" data-value="thirst">100%</span>
+                <span class="status__mini-track"><span class="status__mini-fill"></span></span>
+            </div>
+            <div class="status__icon status__icon--health" data-status="health" style="--value:100%">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9.25 4.25h5.5v5h5v5.5h-5v5h-5.5v-5h-5v-5.5h5v-5Z"/>
+                </svg>
+                <span class="status__value" data-value="health">100%</span>
+                <span class="status__mini-track"><span class="status__mini-fill"></span></span>
+            </div>
+            <div class="status__icon status__icon--armor" data-status="armor" style="--value:0%">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3.25 19 6v5.25c0 4.1-2.45 7.55-7 9.5-4.55-1.95-7-5.4-7-9.5V6l7-2.75Z"/>
+                    <path d="M12 7v9.25"/>
+                </svg>
+                <span class="status__value" data-value="armor">0%</span>
+                <span class="status__mini-track"><span class="status__mini-fill"></span></span>
+            </div>
+            <div class="status__icon status__icon--oxygen" data-status="oxygen" style="--value:100%">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="7.25"/>
+                    <path d="M8.5 12h7M12 8.5v7"/>
+                </svg>
+                <span class="status__value" data-value="oxygen">100%</span>
+                <span class="status__mini-track"><span class="status__mini-fill"></span></span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Indicador minimista da arma no centro inferior. -->
+    <section class="weapon-hud" aria-label="Arma equipada">
+        <div id="weaponIcon" class="weapon-icon" aria-hidden="true"></div>
+        <span id="ammoValue" class="ammo-value">--</span>
+    </section>
+
+    <!-- Radar GTA-like no canto inferior direito. -->
+    <section class="radar-hud" aria-label="Radar">
+        <div class="radar-map">
+            <span class="radar-north">N</span>
+            <span class="radar-road radar-road--h1"></span>
+            <span class="radar-road radar-road--h2"></span>
+            <span class="radar-road radar-road--v1"></span>
+            <span class="radar-road radar-road--v2"></span>
+            <span id="radarPlayer" class="radar-player"></span>
+        </div>
+    </section>
+
+    <script src="hud.js"></script>
+</body>
+</html>
